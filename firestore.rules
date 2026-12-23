@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Troque pelo seu e-mail do Google (tudo minúsculo). É o administrador do app.
+    function dono() { return eu() == 'SEU_EMAIL@gmail.com'; }
+
+    function eu() { return request.auth.token.email.lower(); }
+    function entrou() { return request.auth != null && request.auth.token.email_verified == true; }
+    function ficha() { return /databases/$(database)/documents/acesso/$(eu()); }
+    function pode() { return entrou() && (dono() || exists(ficha())); }
+    function admin() { return entrou() && (dono() || (exists(ficha()) && get(ficha()).data.admin == true)); }
+
+    match /members/{id}  { allow read, write: if pode(); }
+    match /services/{id} { allow read, write: if pode(); }
+    match /config/{id}   { allow read: if pode(); allow write: if admin(); }
+    match /acesso/{email} {
+      allow get: if entrou() && (email == eu() || pode());
+      allow list: if pode();
+      allow write: if admin();
+    }
+  }
+}
