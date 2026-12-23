@@ -1,6 +1,6 @@
 // Liga o app ao Firebase: entrada com Google, lista de quem tem acesso e dados que funcionam sem internet.
 window.Nuvem = (() => {
-  const c = window.FIREBASE_CONFIG || {}, pronto = !!c.projectId && !/COLE_AQUI/.test(JSON.stringify(c));
+  const c = typeof firebaseConfig !== 'undefined' ? firebaseConfig : window.FIREBASE_CONFIG || {}, pronto = !!c.projectId && !/COLE_AQUI/.test(JSON.stringify(c));
   if (!pronto) return {pronto};
   firebase.initializeApp(c);
   const auth = firebase.auth(), fs = firebase.firestore();

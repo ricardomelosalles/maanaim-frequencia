@@ -1,5 +1,5 @@
 // Guarda o app no aparelho para abrir sem internet. Os dados ficam por conta do Firestore.
-const CACHE = 'maanaim-v1';
+const CACHE = 'maanaim-v2';
 const ARQUIVOS = ['./', 'config.js', 'nuvem.js', 'manifest.webmanifest', 'lib/firebase-app.js', 'lib/firebase-auth.js', 'lib/firebase-firestore.js',
   'fontes/roboto-400.woff2', 'fontes/roboto-500.woff2', 'fontes/roboto-700.woff2', 'fontes/satisfy.woff2', 'icones/icone-192.png'];
 
