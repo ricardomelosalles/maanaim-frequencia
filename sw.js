@@ -1,7 +1,7 @@
 // Guarda o app no aparelho para abrir sem internet. Os dados ficam por conta do Firestore.
-const CACHE = 'maanaim-v2';
+const CACHE = 'maanaim-v3';
 const ARQUIVOS = ['./', 'config.js', 'nuvem.js', 'manifest.webmanifest', 'lib/firebase-app.js', 'lib/firebase-auth.js', 'lib/firebase-firestore.js',
-  'fontes/roboto-400.woff2', 'fontes/roboto-500.woff2', 'fontes/roboto-700.woff2', 'fontes/satisfy.woff2', 'icones/icone-192.png'];
+  'fontes/roboto-400.woff2', 'fontes/roboto-500.woff2', 'fontes/roboto-700.woff2', 'fontes/satisfy.woff2', 'icones/ip-192.png', 'icones/logo.svg'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARQUIVOS.map(a => new Request(a, {cache: 'reload'})))).then(() => self.skipWaiting()));
