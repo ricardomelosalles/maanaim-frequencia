@@ -1,10 +1,8 @@
-// Dados do projeto no Firebase (Configurações do projeto › Seus apps › Web).
-// Estes valores podem ficar públicos: quem protege os dados são as regras do Firestore.
-window.FIREBASE_CONFIG = {
-  apiKey: "COLE_AQUI",
-  authDomain: "COLE_AQUI",
-  projectId: "COLE_AQUI",
-  storageBucket: "COLE_AQUI",
-  messagingSenderId: "COLE_AQUI",
-  appId: "COLE_AQUI"
+const firebaseConfig = {
+  apiKey: "AIzaSyAEMkzDWOK_seZg7d3JXFil5EEaFPKQyGk",
+  authDomain: "maanaim-frequencia.firebaseapp.com",
+  projectId: "maanaim-frequencia",
+  storageBucket: "maanaim-frequencia.firebasestorage.app",
+  messagingSenderId: "1020028770948",
+  appId: "1:1020028770948:web:373bc12432fba47ad780d1"
 };
