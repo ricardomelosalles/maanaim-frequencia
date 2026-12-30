@@ -40,6 +40,7 @@ window.Nuvem = (() => {
       const eu = {nome: auth.currentUser.displayName || e, admin: true};
       try { await r.set(eu); return eu; } catch (x) { if (x.code === 'permission-denied') return null; throw x; }
     },
+    token: () => auth.currentUser.getIdToken(),
     async sair(forcar) {
       if (!forcar) {
         const ok = await Promise.race([fs.waitForPendingWrites().then(() => true), new Promise(r => setTimeout(() => r(false), 4000))]);
